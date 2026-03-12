@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新体制の変更点 ― 保護者説明資料</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0f172a;--card:rgba(30,41,59,.7);
+      --acc:#38bdf8;--warm:#f59e0b;--grn:#34d399;--pk:#f472b6;--prp:#a78bfa;
+      --t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;
+      --bdr:rgba(148,163,184,.15);--glass:rgba(15,23,42,.6);
+    }
+    body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--t1);overflow:hidden;height:100vh;width:100vw;user-select:none}
+    .slides-wrapper{position:relative;width:100vw;height:100vh}
+    .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 60px 70px;opacity:0;transform:translateX(60px);transition:opacity .5s,transform .5s;pointer-events:none;background:var(--bg);overflow-y:auto}
+    .slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+    .slide.exit-left{opacity:0;transform:translateX(-60px)}
+    .glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.12;pointer-events:none;z-index:0}
+    .g1{width:600px;height:600px;background:var(--acc);top:-200px;right:-100px}
+    .g2{width:500px;height:500px;background:var(--pk);bottom:-200px;left:-100px}
+    .g3{width:400px;height:400px;background:var(--prp);top:50%;left:50%;transform:translate(-50%,-50%)}
+
+    /* Title */
+    .title-slide{text-align:center}
+    .title-badge{display:inline-block;background:linear-gradient(135deg,var(--acc),var(--prp));color:var(--bg);font-weight:700;font-size:.85rem;padding:6px 20px;border-radius:50px;letter-spacing:.1em;margin-bottom:24px;animation:fl 3s ease-in-out infinite}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .title-main{font-size:3rem;font-weight:900;line-height:1.3;background:linear-gradient(135deg,var(--t1),var(--acc),var(--prp));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
+    .title-sub{font-size:1.1rem;color:var(--t2);font-weight:300;margin-bottom:40px}
+    .title-items{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    .ti{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:500;transition:transform .3s,border-color .3s}
+    .ti:hover{transform:translateY(-4px);border-color:var(--acc)}
+    .ti-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .ic-b{background:rgba(56,189,248,.15);color:var(--acc)}
+    .ic-g{background:rgba(52,211,153,.15);color:var(--grn)}
+    .ic-w{background:rgba(245,158,11,.15);color:var(--warm)}
+    .ic-p{background:rgba(244,114,182,.15);color:var(--pk)}
+    .ic-v{background:rgba(167,139,250,.15);color:var(--prp)}
+
+    /* Content */
+    .sh{width:100%;max-width:1100px;margin-bottom:24px}
+    .sn{font-size:.78rem;font-weight:600;letter-spacing:.15em;color:var(--acc);margin-bottom:6px}
+    .st{font-size:1.9rem;font-weight:800;margin-bottom:6px}
+    .sd{font-size:.95rem;color:var(--t2);font-weight:300}
+    .sc{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:14px}
+
+    /* Table */
+    .tc{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:18px;overflow:hidden}
+    .tc table{width:100%;border-collapse:collapse}
+    .tc th{padding:12px 16px;text-align:left;font-weight:600;font-size:.78rem;color:var(--t3);letter-spacing:.08em;border-bottom:1px solid var(--bdr);background:rgba(15,23,42,.4)}
+    .tc td{padding:12px 16px;font-size:.88rem;border-bottom:1px solid var(--bdr)}
+    .tc tr:last-child td{border-bottom:none}
+    .tc tr:hover td{background:rgba(56,189,248,.03)}
+
+    .b{display:inline-block;padding:3px 11px;border-radius:50px;font-size:.72rem;font-weight:600}
+    .b-b{background:rgba(56,189,248,.15);color:var(--acc)}
+    .b-g{background:rgba(52,211,153,.15);color:var(--grn)}
+    .b-w{background:rgba(245,158,11,.15);color:var(--warm)}
+    .b-p{background:rgba(244,114,182,.15);color:var(--pk)}
+    .b-v{background:rgba(167,139,250,.15);color:var(--prp)}
+    .b-ch{background:rgba(245,158,11,.15);color:var(--warm);border:1px solid rgba(245,158,11,.3)}
+    .b-no{background:rgba(100,116,139,.15);color:var(--t3)}
+
+    /* Role badges */
+    .rm{display:inline-flex;align-items:center;gap:3px;background:rgba(56,189,248,.15);color:var(--acc);padding:2px 10px;border-radius:50px;font-size:.72rem;font-weight:600}
+    .rs{display:inline-flex;align-items:center;gap:3px;background:rgba(52,211,153,.15);color:var(--grn);padding:2px 10px;border-radius:50px;font-size:.72rem;font-weight:600}
+    .rc{display:inline-flex;align-items:center;gap:3px;background:rgba(245,158,11,.15);color:var(--warm);padding:2px 10px;border-radius:50px;font-size:.72rem;font-weight:600;border:1px solid rgba(245,158,11,.3)}
+
+    /* Cards */
+    .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+    .ic{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:18px;padding:22px;transition:transform .3s,border-color .3s}
+    .ic:hover{transform:translateY(-4px);border-color:var(--acc)}
+    .ict{font-size:.78rem;font-weight:600;color:var(--t3);letter-spacing:.1em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .d-b{background:var(--acc)}.d-g{background:var(--grn)}.d-w{background:var(--warm)}.d-p{background:var(--pk)}.d-v{background:var(--prp)}
+    .icv{font-size:1.4rem;font-weight:700;margin-bottom:4px}
+    .icd{font-size:.85rem;color:var(--t2);line-height:1.6}
+
+    /* Bullet */
+    .bc{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:18px;padding:24px}
+    .bct{font-size:1rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+    .bl{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .bl li{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;line-height:1.6;color:var(--t2)}
+    .bl li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--acc);flex-shrink:0;margin-top:9px}
+    .bl li strong{color:var(--t1);font-weight:600}
+    .hl{color:var(--warm);font-weight:600}
+    .hl-b{color:var(--acc);font-weight:600}
+    .hl-g{color:var(--grn);font-weight:600}
+
+    /* Rule/legend box */
+    .rb{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(244,114,182,.08));border:1px solid rgba(245,158,11,.2);border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--t2);line-height:1.6}
+    .rb .ri{font-size:1.2rem;flex-shrink:0}
+    .lb{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:20px;font-size:.82rem;flex-wrap:wrap}
+    .li{display:flex;align-items:center;gap:6px}
+
+    /* Layout */
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+    /* Player card for roster */
+    .roster-card{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:18px;padding:20px 24px}
+    .roster-title{font-size:1rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .roster-count{font-size:.75rem;color:var(--t3);font-weight:500;margin-left:auto}
+    .player-grid{display:flex;flex-wrap:wrap;gap:8px}
+    .player-chip{background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:10px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:.84rem;transition:all .3s}
+    .player-chip:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+    .player-num{font-weight:700;font-size:.78rem;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .pn-pk{background:rgba(244,114,182,.2);color:var(--pk)}
+    .pn-b{background:rgba(56,189,248,.2);color:var(--acc)}
+    .pn-w{background:rgba(245,158,11,.2);color:var(--warm)}
+
+    /* Chips for staff */
+    .sc-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .sc-chip{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);border-radius:50px;padding:6px 14px;font-size:.82rem;font-weight:500;color:var(--prp);transition:all .3s}
+    .sc-chip:hover{transform:scale(1.05);background:rgba(167,139,250,.18)}
+
+    /* Nav */
+    .nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--bdr);border-radius:60px;padding:8px 18px;z-index:100}
+    .nd{display:flex;gap:5px}
+    .dot-n{width:9px;height:9px;border-radius:50%;background:var(--t3);opacity:.4;cursor:pointer;transition:all .3s}
+    .dot-n.active{opacity:1;background:var(--acc);box-shadow:0 0 10px rgba(56,189,248,.5);width:22px;border-radius:5px}
+    .nb{width:34px;height:34px;border-radius:50%;border:1px solid var(--bdr);background:transparent;color:var(--t1);font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+    .nb:hover{background:rgba(56,189,248,.1);border-color:var(--acc)}
+    .nb:disabled{opacity:.2;cursor:default}
+    .nc{font-size:.75rem;color:var(--t3);font-weight:500;min-width:40px;text-align:center}
+
+    @media(max-width:768px){
+      .slide{padding:24px 14px 60px}.title-main{font-size:2rem}.st{font-size:1.4rem}
+      .two,.three{grid-template-columns:1fr}.title-items{flex-direction:column;align-items:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+
+  <div class="slides-wrapper">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide title-slide active" data-slide="0">
+      <div class="title-badge">2026年度</div>
+      <h1 class="title-main">新体制の変更点</h1>
+      <p class="title-sub">南高安ミニバス ― 保護者の皆さまへ</p>
+      <div class="title-items">
+        <div class="ti"><div class="ti-icon ic-b">👥</div><span>運営・指導体制</span></div>
+        <div class="ti"><div class="ti-icon ic-g">⏰</div><span>練習時間・ルール</span></div>
+        <div class="ti"><div class="ti-icon ic-w">👕</div><span>物品購入</span></div>
+        <div class="ti"><div class="ti-icon ic-p">📋</div><span>当番・出欠確認</span></div>
+        <div class="ti"><div class="ti-icon ic-v">🏀</div><span>選手クラス分け</span></div>
+        <div class="ti"><div class="ti-icon ic-v">📝</div><span>保護者役割分担</span></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: 運営・指導体制 -->
+    <div class="slide" data-slide="1">
+      <div class="sh">
+        <div class="sn">01 / 09</div>
+        <h2 class="st">👥 運営・指導体制</h2>
+        <p class="sd">チーム運営および指導にあたるスタッフ陣です。</p>
+      </div>
+      <div class="sc">
+        <div class="tc">
+          <table>
+            <thead><tr><th>役職</th><th>氏名</th></tr></thead>
+            <tbody>
+              <tr><td><span class="b b-b">代表</span></td><td style="font-weight:600;font-size:1rem">清水 恭介</td></tr>
+              <tr><td><span class="b b-p">男女ヘッドコーチ</span></td><td style="font-weight:600;font-size:1rem">渡邊 真</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bc">
+          <div class="bct"><span style="color:var(--prp)">🏀</span> アシスタントコーチ</div>
+          <div class="sc-chips">
+            <div class="sc-chip">清水 恭介</div><div class="sc-chip">山本 龍</div><div class="sc-chip">山本 信一</div><div class="sc-chip">羽沢 栄劉</div>
+            <div class="sc-chip">大浦 大地</div><div class="sc-chip">森川 シンヤ</div><div class="sc-chip">松岡 ヒデ</div><div class="sc-chip">奥野 たかお</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: 練習時間・ルール -->
+    <div class="slide" data-slide="2">
+      <div class="sh">
+        <div class="sn">02 / 09</div>
+        <h2 class="st">⏰ 練習時間・ルール</h2>
+        <p class="sd">日々の練習スケジュールと、安全な運営のための基準です。</p>
+      </div>
+      <div class="sc">
+        <div class="two" style="grid-template-columns:1fr 2fr">
+          <div class="bc" style="height:100%">
+            <div class="bct"><span style="color:var(--grn)">📅</span> 練習時間</div>
+            <ul class="bl">
+              <li><strong>金曜日</strong> ― 19:00 〜 21:00</li>
+              <li><strong>土曜日</strong> ― 09:00 〜 15:00</li>
+              <li><strong>日曜日</strong> ― 09:00 〜 15:00</li>
+            </ul>
+          </div>
+          <div class="bc" style="height:100%">
+            <div class="bct"><span style="color:var(--warm)">📌</span> 開催ルール</div>
+            <ul class="bl">
+              <li><strong>基本原則：</strong>コーチ<span class="hl-b">2名以上</span>の出席で練習を実施します。</li>
+              <li><strong>金曜日の特例：</strong>接触プレーを極力排除したメニューに限り、以下の体制でも実施できます。</li>
+              <li style="margin-left:20px;font-size:.85rem">① コーチ 1名</li>
+              <li style="margin-left:20px;font-size:.85rem">② 保護者 2名</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rb">
+          <span class="ri">⚠️</span>
+          <span>金曜日の特例は、<strong>ヘッドコーチの方針</strong>により、接触プレーを極力排除したメニューを行う場合に限り適用されます。</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SLIDE 5: 当番・出欠確認 -->
+    <div class="slide" data-slide="4">
+      <div class="sh">
+        <div class="sn">03 / 09</div>
+        <h2 class="st">📋 当番・出欠確認について</h2>
+        <p class="sd">保護者の方の負担軽減と効率化を図っています。</p>
+      </div>
+      <div class="sc">
+        <div class="cg">
+          <div class="ic">
+            <div class="ict"><span class="dot d-b"></span> 当番の対象</div>
+            <div class="icv">通常練習のみ</div>
+            <div class="icd">土曜午後・日曜午後が対象となります。</div>
+          </div>
+          <div class="ic">
+            <div class="ict"><span class="dot d-g"></span> 出欠確認方法</div>
+            <div class="icv" style="font-size:1.2rem">専用アプリ</div>
+            <div class="icd">紙の出欠確認シートは使用しません。<br><span class="hl-g">専用アプリにて登録</span>を行ってください。</div>
+          </div>
+        </div>
+        <div class="bc">
+          <div class="bct"><span style="color:var(--pk)">✅</span> 現場での確認方法</div>
+          <ul class="bl">
+            <li>現場では<strong>目視または挙手</strong>による確認を行います。</li>
+            <li>紙の出欠確認シートは<strong>廃止</strong>されました。</li>
+            <li>事前にアプリで出欠登録を済ませておくことで、当日の確認がスムーズになります。</li>
+          </ul>
+        </div>
+        <div class="bc">
+          <div class="bct"><span style="color:var(--warm)">🩹</span> 備品管理</div>
+          <ul class="bl">
+            <li><strong>備品管理チェックシート</strong>を使用し、救急バッグの備品管理を行います。</li>
+            <li>当番時に救急バッグの中身を確認し、不足品があればチェックシートに記入してください。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: 選手クラス分け -->
+    <div class="slide" data-slide="5">
+      <div class="sh">
+        <div class="sn">04 / 09</div>
+        <h2 class="st">🏀 選手クラス分け</h2>
+        <p class="sd">クラス別の選手名簿です。全26名。</p>
+      </div>
+      <div class="sc">
+        <div class="three">
+          <!-- 女子 -->
+          <div class="roster-card">
+            <div class="roster-title">
+              <span style="color:var(--pk)">♀</span> 女子
+              <span class="roster-count">10名</span>
+            </div>
+            <div class="player-grid">
+              <div class="player-chip">山口 心彩希</div>
+              <div class="player-chip">辻野 璃央</div>
+              <div class="player-chip">井上 佳子</div>
+              <div class="player-chip">奥野 優音</div>
+              <div class="player-chip">谷口 心渚</div>
+              <div class="player-chip">藤井 結花</div>
+              <div class="player-chip">森川 陽菜乃</div>
+              <div class="player-chip">山口 真央</div>
+              <div class="player-chip">山口 芽音</div>
+              <div class="player-chip">平木 晴</div>
+            </div>
+          </div>
+          <!-- 男子 -->
+          <div class="roster-card">
+            <div class="roster-title">
+              <span style="color:var(--acc)">♂</span> 男子
+              <span class="roster-count">11名</span>
+            </div>
+            <div class="player-grid">
+              <div class="player-chip">川井 康輝</div>
+              <div class="player-chip">羽沢 碧真</div>
+              <div class="player-chip">水野 遥</div>
+              <div class="player-chip">崎川 勇翔</div>
+              <div class="player-chip">大浦 海晴</div>
+              <div class="player-chip">島田 俊吾</div>
+              <div class="player-chip">松岡 結仁</div>
+              <div class="player-chip">山本 奏真</div>
+              <div class="player-chip">渡邊 陽向</div>
+              <div class="player-chip">辻合 瑛人</div>
+              <div class="player-chip">山本 晴太</div>
+            </div>
+          </div>
+          <!-- ジュニア -->
+          <div class="roster-card">
+            <div class="roster-title">
+              <span style="color:var(--warm)">⭐</span> ジュニア
+              <span class="roster-count">5名</span>
+            </div>
+            <div class="player-grid">
+              <div class="player-chip">栗山 市弥</div>
+              <div class="player-chip">崎川 海翔</div>
+              <div class="player-chip">箕浦 叶泰</div>
+              <div class="player-chip">羽沢 燈真</div>
+              <div class="player-chip">松岡 仁絆</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: 保護者役割分担（女子） -->
+    <div class="slide" data-slide="6">
+      <div class="sh">
+        <div class="sn">05 / 09</div>
+        <h2 class="st">📝 保護者役割分担 ― 女子</h2>
+        <p class="sd">◎＝メイン ／ 〇＝サブ ／ ☆＝変更</p>
+      </div>
+      <div class="sc">
+        <div class="lb">
+          <div class="li"><span class="rm">◎ メイン</span>主担当</div>
+          <div class="li"><span class="rs">〇 サブ</span>副担当</div>
+          <div class="li"><span class="rc">☆ 変更</span>今回変更あり</div>
+        </div>
+        <div class="tc">
+          <table>
+            <thead><tr><th>学年</th><th>選手名</th><th>総務</th><th>購買会計</th><th>配車運搬</th></tr></thead>
+            <tbody>
+              <tr><td><span class="b b-p">6年</span></td><td style="font-weight:600">山口 心彩希</td><td></td><td><span class="rc">☆ 購買</span></td><td></td></tr>
+              <tr><td><span class="b b-p">6年</span></td><td style="font-weight:600">辻野 璃央</td><td><span class="rm">◎ コート管理</span></td><td></td><td>配車運搬</td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">井上 佳子</td><td></td><td><span class="rs">〇 会計</span></td><td></td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">奥野 優音</td><td><span class="rc">☆ 当番管理</span></td><td></td><td></td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">谷口 心渚</td><td><span class="rc">☆ 当番管理</span></td><td></td><td></td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">藤井 結花</td><td></td><td><span class="rs">〇 購買</span></td><td></td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">森川 陽菜乃</td><td>総務</td><td></td><td>配車運搬</td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">山口 真央</td><td></td><td><span class="rs">〇 会計</span></td><td>配車運搬</td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">山口 芽音</td><td><span class="rs">〇 当番管理</span></td><td></td><td></td></tr>
+              <tr><td><span class="b b-g">4年</span></td><td style="font-weight:600">平木 晴</td><td></td><td></td><td>配車運搬</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: 保護者役割分担（男子） -->
+    <div class="slide" data-slide="7">
+      <div class="sh">
+        <div class="sn">06 / 09</div>
+        <h2 class="st">📝 保護者役割分担 ― 男子</h2>
+        <p class="sd">◎＝メイン ／ 〇＝サブ ／ ☆＝変更</p>
+      </div>
+      <div class="sc">
+        <div class="lb">
+          <div class="li"><span class="rm">◎ メイン</span>主担当</div>
+          <div class="li"><span class="rs">〇 サブ</span>副担当</div>
+          <div class="li"><span class="rc">☆ 変更</span>今回変更あり</div>
+        </div>
+        <div class="tc">
+          <table>
+            <thead><tr><th>学年</th><th>選手名</th><th>総務</th><th>購買会計</th><th>配車運搬</th></tr></thead>
+            <tbody>
+              <tr><td><span class="b b-b">6年</span></td><td style="font-weight:600">川井 康輝</td><td>総務</td><td><span class="rm">◎ 会計</span></td><td></td></tr>
+              <tr><td><span class="b b-b">6年</span></td><td style="font-weight:600">羽沢 碧真</td><td><span class="rm">◎ 総務</span></td><td></td><td><span class="rm">◎ 配車運搬</span></td></tr>
+              <tr><td><span class="b b-b">6年</span></td><td style="font-weight:600">水野 遥</td><td><span class="rm">◎ 当番管理</span></td><td></td><td></td></tr>
+              <tr><td><span class="b b-b">6年</span></td><td style="font-weight:600">崎川 勇翔</td><td></td><td><span class="rm">◎ 購買</span></td><td>配車運搬</td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">大浦 海晴</td><td>総務</td><td></td><td>配車運搬</td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">島田 俊吾</td><td><span class="rs">〇 コート管理</span></td><td></td><td></td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">松岡 結仁</td><td>総務</td><td></td><td><span class="rs">〇 配車運搬</span></td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">山本 奏真</td><td><span class="rs">〇 総務</span></td><td></td><td>配車運搬</td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">渡邊 陽向</td><td>総務</td><td></td><td></td></tr>
+              <tr><td><span class="b b-v">5年</span></td><td style="font-weight:600">辻合 瑛人</td><td></td><td></td><td></td></tr>
+              <tr><td><span class="b b-g">4年</span></td><td style="font-weight:600">山本 晴太</td><td></td><td><span class="rc">☆ 購買</span></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: 保護者役割分担（ジュニア） -->
+    <div class="slide" data-slide="8">
+      <div class="sh">
+        <div class="sn">07 / 09</div>
+        <h2 class="st">📝 保護者役割分担 ― ジュニア</h2>
+        <p class="sd">◎＝メイン ／ 〇＝サブ ／ ☆＝変更</p>
+      </div>
+      <div class="sc">
+        <div class="lb">
+          <div class="li"><span class="rm">◎ メイン</span>主担当</div>
+          <div class="li"><span class="rs">〇 サブ</span>副担当</div>
+          <div class="li"><span class="rc">☆ 変更</span>今回変更あり</div>
+        </div>
+        <div class="tc">
+          <table>
+            <thead><tr><th>学年</th><th>選手名</th><th>総務</th><th>購買会計</th><th>配車運搬</th></tr></thead>
+            <tbody>
+              <tr><td><span class="b b-w">4年</span></td><td style="font-weight:600">栗山 市弥</td><td></td><td><span class="rc">☆ 会計</span></td><td></td></tr>
+              <tr><td><span class="b b-w">4年</span></td><td style="font-weight:600">崎川 海翔</td><td></td><td></td><td></td></tr>
+              <tr><td><span class="b b-w">3年</span></td><td style="font-weight:600">箕浦 叶泰</td><td>総務</td><td></td><td>配車運搬</td></tr>
+              <tr><td><span class="b b-w">2年</span></td><td style="font-weight:600">羽沢 燈真</td><td></td><td></td><td></td></tr>
+              <tr><td><span class="b b-w">2年</span></td><td style="font-weight:600">松岡 仁絆</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: チームアイテム配布 -->
+    <div class="slide" data-slide="8">
+      <div class="sh">
+        <div class="sn">08 / 09</div>
+        <h2 class="st">👕 入部年数によるチームアイテムの配布について</h2>
+      </div>
+      <div class="sc">
+        <div class="tc">
+          <table>
+            <thead><tr><th>入部年数</th><th>変更前</th><th>変更後</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:700">1年目</td><td>黒シャツ</td><td><span class="hl">自由</span></td></tr>
+              <tr><td style="font-weight:700">2年目</td><td>バスパン</td><td><span class="hl">自由</span></td></tr>
+              <tr><td style="font-weight:700">3年目</td><td>白シャツ</td><td><span class="hl">自由</span></td></tr>
+              <tr><td style="font-weight:700">4年目</td><td>自由</td><td><span class="hl">自由</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Nav -->
+  <div class="nav">
+    <button class="nb" id="prevBtn" onclick="go(-1)" disabled>◀</button>
+    <div class="nd" id="dots"></div>
+    <span class="nc" id="cnt">1 / 8</span>
+    <button class="nb" id="nextBtn" onclick="go(1)">▶</button>
+  </div>
+
+  <script>
+    const S=document.querySelectorAll('.slide'),T=S.length;let C=0;
+    const D=document.getElementById('dots');
+    for(let i=0;i<T;i++){const d=document.createElement('div');d.className='dot-n'+(i===0?' active':'');d.onclick=()=>{C=i;U()};D.appendChild(d)}
+    function U(){S.forEach((s,i)=>{s.classList.remove('active','exit-left');if(i===C)s.classList.add('active');else if(i<C)s.classList.add('exit-left')});
+    document.querySelectorAll('.dot-n').forEach((d,i)=>d.classList.toggle('active',i===C));
+    document.getElementById('cnt').textContent=`${C+1} / ${T}`;
+    document.getElementById('prevBtn').disabled=C===0;document.getElementById('nextBtn').disabled=C===T-1}
+    function go(d){const n=C+d;if(n>=0&&n<T){C=n;U()}}
+    document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(-1)}});
+  </script>
+</body>
+</html>
